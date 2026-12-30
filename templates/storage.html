@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ category }} - My Home</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="main-content">
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <h1>{{ category }}</h1>
+
+            <a href="{{ url_for('home') }}">
+                ← Back to Dashboard
+            </a>
+
+        </header>
+
+
+        <!-- WELCOME -->
+        <section class="welcome-panel">
+
+            <h2>File Explorer</h2>
+
+            <p>
+                Contents of {{ category }}
+            </p>
+
+        </section>
+
+
+        <!-- FILE LIST -->
+        <section class="storage-list">
+
+            <h2>Files and Folders</h2>
+
+
+            <!-- BACK TO PARENT -->
+            {% if subpath %}
+
+                <a href="{{ url_for('storage_view',
+                                    category=category,
+                                    subpath=parent_path) }}">
+
+                    ← Back to parent folder
+
+                </a>
+
+            {% endif %}
+
+
+            <!-- CHECK EMPTY FOLDER -->
+            {% if entries %}
+
+
+                {% for item in entries %}
+
+                    <div class="file-item">
+
+                        <!-- NAME -->
+                        <div class="file-info">
+
+                            {% if item.is_dir %}
+
+                                <span>📁</span>
+
+                                <a href="{{ url_for('storage_view',
+                                                    category=category,
+                                                    subpath=item.path) }}">
+
+                                    <strong>{{ item.name }}</strong>
+
+                                </a>
+
+                            {% else %}
+
+                                <span>📄</span>
+
+                                <strong>{{ item.name }}</strong>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- TYPE -->
+                        <span>
+
+                            {{ "Folder" if item.is_dir else "File" }}
+
+                        </span>
+
+
+                        <!-- SIZE -->
+                        <span>
+
+                            {{ item.size }}
+
+                        </span>
+
+
+                        <!-- ACTIONS -->
+                        {% if not item.is_dir %}
+
+                            <div class="file-actions">
+
+                                <a href="{{ url_for('preview_file',
+                                                    category=category,
+                                                    subpath=item.path) }}">
+
+                                    Preview
+
+                                </a>
+
+                                <a href="{{ url_for('download_file',
+                                                    category=category,
+                                                    subpath=item.path) }}">
+
+                                    Download
+
+                                </a>
+
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+
+            {% else %}
+
+                <p>
+                    This folder is empty.
+                </p>
+
+            {% endif %}
+
+        </section>
+        <div class="upload-panel">
+
+            <h3>Upload Files</h3>
+
+            <form
+                action="{{ url_for(
+                    'upload_files',
+                    category=category,
+                    subpath=subpath
+                ) }}"
+                method="POST"
+                enctype="multipart/form-data"
+            >
+
+                <input
+                    type="file"
+                    name="files"
+                    multiple
+                    required
+                >
+
+                <button type="submit">
+                    ⬆ Upload Files
+                </button>
+
+            </form>
+
+            <p>Maximum upload size: 100 MB</p>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

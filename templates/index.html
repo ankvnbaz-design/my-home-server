@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Home Server</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">M</div>
+            <div>
+                <h2>My Home</h2>
+                <span>Personal Server</span>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav>
+            <a href="/" class="nav-item active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <details class="nav-group">
+                <summary>
+                    <span>▣</span> Storage
+                </summary>
+                <div class="sub-menu">
+                    <a href="#">Documents</a>
+                    <a href="#">Game Data</a>
+                    <a href="#">Other Files</a>
+                </div>
+            </details>
+
+            <details class="nav-group" open>
+                <summary>
+                    <span>⌘</span> Development
+                </summary>
+                <div class="sub-menu">
+                    <a href="#projects">Projects</a>
+                    <a href="#executables">Executables</a>
+                    <a href="#source">Source Code</a>
+                </div>
+            </details>
+
+        </nav>
+
+        <div class="nav-label">SYSTEM</div>
+
+        <nav>
+            <details class="nav-group">
+                <summary>
+                    <span>◈</span> System
+                </summary>
+                <div class="sub-menu">
+                    <a href="#status">Server Status</a>
+                    <a href="#">Settings</a>
+                </div>
+            </details>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="server-indicator"></div>
+            <div>
+                <strong>My Server</strong>
+                <span>Local environment</span>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <span class="breadcrumb">Workspace / Overview</span>
+                <h1>Dashboard</h1>
+            </div>
+
+            <div class="server-status">
+                <span class="status-dot"></span>
+                Server Online
+            </div>
+        </header>
+
+
+        <section class="welcome">
+            <div>
+                <span class="eyebrow">PERSONAL WORKSPACE</span>
+                <h2>Welcome to My Home.</h2>
+                <p>Your personal space for projects, files and data.</p>
+            </div>
+            <div class="welcome-icon">⌂</div>
+        </section>
+
+
+        <section class="section" id="status">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Storage Overview</h2>
+                    <p>Manage your personal storage.</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+
+                <a class="stat-card"
+                href="{{ url_for('storage_view', category='Documents') }}">
+
+                    <h3>{{ storage["Documents"] }}</h3>
+                    <p>Documents</p>
+                    Open the documents folder to view your personal files.
+                </a>
+
+                <a class="stat-card"
+                   href="{{ url_for('storage_view', category='GameData') }}">
+
+                        <h3>{{ storage["GameData"] }}</h3>
+                        <p>Game Data</p>
+                    Open the game data folder to view your saved games and related files.
+                </a>            
+                    <p>Files stored</p>
+                <a class="stat-card"
+                    href="{{ url_for('storage_view', category='Projects') }}">
+
+                        <h3>{{ storage["Projects"] }}</h3>
+                        <p>Projects</p>
+                        Open the project folder to view your development files.
+
+                </a>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="section" id="projects">
+
+            <div class="section-heading">
+                <div>
+                    <h2>My Projects</h2>
+                    <p>Your development workspace.</p>
+                </div>
+
+                <span class="count">{{ projects|length }} projects</span>
+            </div>
+
+            <div class="project-grid">
+
+                {% for project in projects %}
+
+                <a class="project-card"
+                   href="{{ url_for('project_detail', project_name=project) }}">
+
+                    <div class="project-icon">⌘</div>
+
+                    <div class="project-info">
+                        <h3>{{ project }}</h3>
+                        <p>Source project</p>
+                    </div>
+
+                    <span class="project-arrow">↗</span>
+
+                </a>
+
+                {% else %}
+
+                <div class="empty-state">
+                    <div>⌘</div>
+                    <h3>No projects yet</h3>
+                    <p>Your projects will appear here.</p>
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+
+        <section class="section" id="executables">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Executables</h2>
+                    <p>Application files available on your server.</p>
+                </div>
+            </div>
+
+            <div class="empty-state compact">
+                <p>No executable files available yet.</p>
+            </div>
+
+        </section>
+
+
+        <footer>
+            My Home Server <span>•</span> Personal Workspace
+        </footer>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ filename }} - My Home</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .preview-container {
+            margin-top: 25px;
+            background: #111827;
+            border: 1px solid #303b52;
+            border-radius: 12px;
+            padding: 20px;
+            max-height: 75vh;
+            overflow: auto;
+        }
+
+        .preview-content {
+            color: #d1d5db;
+            font-family: Consolas, monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            margin: 0;
+        }
+
+        .preview-image {
+            display: block;
+            max-width: 100%;
+            max-height: 70vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            margin: auto;
+        }
+
+        .preview-pdf {
+            width: 100%;
+            height: 70vh;
+            border: none;
+            background: white;
+        }
+
+        .topbar {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="main-content">
+
+        <header class="topbar">
+
+            <h1>File Preview</h1>
+
+            <a class="close-preview"
+               href="{{ url_for(
+                    'storage_view',
+                    category=category,
+                    subpath=subpath.rpartition('/')[0]
+               ) }}">
+                ✕ Close Preview
+            </a>
+
+        </header>
+
+        <section class="welcome-panel">
+            <h2>📄 {{ filename }}</h2>
+            <p>Preview file content</p>
+        </section>
+
+        <section class="preview-container">
+
+            {% if preview_type == "image" %}
+
+                <img id="preview-image"
+                     class="preview-image"
+                     src="{{ file_url }}"
+                     alt="{{ filename }}">
+
+            {% elif preview_type == "pdf" %}
+
+                <iframe class="preview-pdf"
+                        src="{{ file_url }}">
+                </iframe>
+
+            {% else %}
+
+                <pre class="preview-content">{{ content }}</pre>
+
+            {% endif %}
+
+        </section>
+
+    </div>
+    <script>
+        (() => {
+            const previewImage = document.getElementById("preview-image");
+
+            if (!previewImage) {
+                return;
+            }
+
+            let zoomed = false;
+
+            previewImage.addEventListener("dblclick", () => {
+                zoomed = !zoomed;
+
+                previewImage.style.maxWidth = zoomed ? "none" : "100%";
+                previewImage.style.maxHeight = zoomed ? "none" : "60vh";
+                previewImage.style.width = "auto";
+                previewImage.style.height = "auto";
+                previewImage.style.cursor = zoomed ? "zoom-out" : "zoom-in";
+            });
+        })();
+    </script>
+</body>
+</html>
